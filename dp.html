@@ -1,0 +1,154 @@
+<!-- FIL: gridpath.html -->
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GridPath — 12×5</title>
+  <style>
+    :root {
+      --cell-size: 46px;
+      --board-bg: #101728;
+      --board-border: #2b3954;
+      --wall-color: #1f2a44;
+      --open-color: #fdfdfd;
+      --start-color: #ffe08f;
+      --end-color: #cfedaf;
+      --visited-color: #e8f1ff;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 16px;
+      background: radial-gradient(circle at top, #202b40, #121625);
+      color: #f5f6fa;
+    }
+
+    h1 {
+      font-size: 20px;
+      letter-spacing: 0.02em;
+      margin-bottom: 10px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    button {
+      padding: 9px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: inherit;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.2s ease;
+      font-weight: 600;
+    }
+
+    button:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    .board-shell {
+      background: var(--board-bg);
+      padding: 16px;
+      border-radius: 18px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--board-border);
+    }
+
+    table.path-grid {
+      border-collapse: collapse;
+      background: transparent;
+    }
+
+    table.path-grid td.cell {
+      width: var(--cell-size);
+      height: var(--cell-size);
+      text-align: center;
+      vertical-align: middle;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-weight: 600;
+      user-select: none;
+      border-radius: 10px;
+      transition: background 0.2s ease;
+    }
+
+    td.cell-wall {
+      background: var(--wall-color);
+      color: #c2c8df;
+    }
+
+    td.cell-open {
+      background: var(--open-color);
+      color: #0c1829;
+    }
+
+    td.cell-start {
+      background: linear-gradient(180deg, #fff2c3, var(--start-color));
+      color: #6b4b00;
+      box-shadow: 0 0 12px rgba(255, 224, 143, 0.6);
+    }
+
+    td.cell-end {
+      background: linear-gradient(180deg, #f2ffe3, var(--end-color));
+      color: #21430d;
+      box-shadow: 0 0 12px rgba(202, 240, 162, 0.55);
+    }
+
+    td.cell-filled:not(.cell-start):not(.cell-end) {
+      background: var(--visited-color);
+    }
+
+    #log {
+      margin-top: 16px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .key {
+      margin-top: 12px;
+      font-size: 13px;
+      display: flex;
+      gap: 16px;
+    }
+
+    .key span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .chip.wall { background: var(--wall-color); }
+    .chip.start { background: var(--start-color); }
+    .chip.visited { background: var(--visited-color); border: 1px solid #c4ddff; }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button id="fillBtn">Fyld værdier (antal stier mod E)</button>
+    <button id="resetBtn">Nulstil</button>
+  </div>
+  <div class="board-shell">
+    <div id="tableContainer"></div>
+  </div>
+
+  <script src="dp.js"></script>
+</body>
+</html>
